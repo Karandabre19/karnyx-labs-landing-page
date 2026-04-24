@@ -1,0 +1,18 @@
+
+> landing-page@0.1.0 dev D:\KarNYX\landing-page
+> next dev
+
+▲ Next.js 16.2.4 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://10.195.61.163:3000
+✓ Ready in 703ms
+Creating turbopack project { dir: 'D:\\KarNYX\\landing-page', testMode: true }
+
+ GET / 200 in 1999ms (next.js: 1726ms, application-code: 273ms)
+✓ Compiled in 46ms
+ GET / 200 in 233ms (next.js: 67ms, application-code: 166ms)
+ GET /system 200 in 338ms (next.js: 261ms, application-code: 77ms)
+ GET /services 200 in 323ms (next.js: 252ms, application-code: 71ms)
+ GET /contact 200 in 337ms (next.js: 263ms, application-code: 74ms)
+[?25h
+ ELIFECYCLE  Command failed with exit code 1.
