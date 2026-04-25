@@ -1,7 +1,7 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   BadgeCheck,
-  CalendarCheck2,
   CheckCircle2,
   Clock3,
   Mail,
@@ -9,7 +9,62 @@ import {
   Workflow,
   type LucideIcon,
 } from "lucide-react";
-import { ButtonLink, Container, FloatingSocialCtas } from "@/components/ui";
+import { ContactAuditForm } from "@/components/contact";
+import { ButtonLink, Container } from "@/components/ui";
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://karnyxlabs.com";
+const contactPageUrl = `${siteUrl}/contact`;
+const calendlyBookingUrl = "https://calendly.com/karannyx/30min";
+const contactDescription =
+  "Book a free KarNYX Labs system audit to find missing lead capture, follow-up, CRM, and conversion gaps in your client acquisition flow.";
+
+export const metadata: Metadata = {
+  title: "Book a Free System Audit | KarNYX Labs",
+  description: contactDescription,
+  keywords: [
+    "free system audit",
+    "client acquisition audit",
+    "website conversion audit",
+    "lead capture audit",
+    "CRM follow up system",
+    "KarNYX Labs contact",
+  ],
+  alternates: {
+    canonical: "/contact",
+  },
+  openGraph: {
+    title: "Book a Free System Audit | KarNYX Labs",
+    description: contactDescription,
+    url: "/contact",
+    siteName: "KarNYX Labs",
+    type: "website",
+    images: [
+      {
+        url: "/brand/karnyx-labs-logo.png",
+        width: 1101,
+        height: 366,
+        alt: "KarNYX Labs system audit",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Book a Free System Audit | KarNYX Labs",
+    description: contactDescription,
+    images: ["/brand/karnyx-labs-logo.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+};
 
 const auditSteps: Array<{
   icon: LucideIcon;
@@ -36,16 +91,89 @@ const auditSteps: Array<{
   },
 ];
 
-const timeSlots = ["10:00 AM", "12:30 PM", "03:00 PM"];
+const calendlyUrl =
+  `${calendlyBookingUrl}?hide_event_type_details=1&hide_gdpr_banner=1&background_color=0a0a0a&text_color=ffffff&primary_color=3b82f6`;
+
+const contactJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "KarNYX Labs",
+      url: siteUrl,
+      logo: `${siteUrl}/brand/karnyx-icon.png`,
+      email: "karannyx@gmail.com",
+      sameAs: [
+        "https://www.instagram.com/karnyxsolution?igsh=enN0MXZhdnN6cTVw",
+        "https://www.linkedin.com/company/karnyx-labs",
+      ],
+      contactPoint: [
+        {
+          "@type": "ContactPoint",
+          contactType: "sales",
+          email: "karannyx@gmail.com",
+          telephone: "+91-9096839022",
+          availableLanguage: ["English", "Hindi"],
+        },
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      name: "KarNYX Labs",
+      url: siteUrl,
+      publisher: {
+        "@id": `${siteUrl}/#organization`,
+      },
+    },
+    {
+      "@type": "ContactPage",
+      "@id": `${contactPageUrl}#contact-page`,
+      name: "Book a Free System Audit",
+      url: contactPageUrl,
+      description: contactDescription,
+      isPartOf: {
+        "@id": `${siteUrl}/#website`,
+      },
+      about: {
+        "@id": `${siteUrl}/#organization`,
+      },
+      potentialAction: {
+        "@type": "ReserveAction",
+        name: "Book a free system audit",
+        target: calendlyBookingUrl,
+      },
+    },
+    {
+      "@type": "Service",
+      "@id": `${contactPageUrl}#system-audit`,
+      name: "Free System Audit",
+      serviceType: "Client acquisition system audit",
+      provider: {
+        "@id": `${siteUrl}/#organization`,
+      },
+      areaServed: "Worldwide",
+      description:
+        "A focused audit to identify missing lead capture, tracking, follow-up, and conversion points.",
+    },
+  ],
+};
 
 export default function Page() {
   return (
     <main className="overflow-hidden">
-      <section className="relative bg-background py-20 sm:py-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(contactJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <section className="relative bg-background py-14 sm:py-16">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_72%_18%,rgb(59_130_246_/_0.2),transparent_34%),linear-gradient(180deg,rgb(11_31_58_/_0.22),rgb(10_10_10_/_0.94))]" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-primary/35 to-transparent" />
 
-        <Container className="relative grid gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
+        <Container className="relative grid gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/[0.08] px-3 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
               <BadgeCheck className="size-4" aria-hidden="true" />
@@ -75,7 +203,7 @@ export default function Page() {
 
             <div className="mt-9 flex flex-col gap-4 sm:flex-row">
               <ButtonLink
-                href="https://calendly.com/karannyx/30min"
+                href={calendlyBookingUrl}
                 className="h-12 w-full sm:w-auto"
               >
                 Book Your System Audit
@@ -93,101 +221,46 @@ export default function Page() {
 
           <div className="relative">
             <div className="absolute -inset-8 rounded-full bg-primary/10 blur-3xl" />
-            <div className="relative rounded-lg border border-white/10 bg-white/[0.035] p-4 shadow-[0_24px_90px_rgb(0_0_0_/_32%)]">
-              <div className="rounded-lg border border-primary/20 bg-background/82 p-4">
-                <div className="flex flex-col gap-4 border-b border-white/10 pb-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="relative rounded-lg border border-white/10 bg-white/[0.035] p-3 shadow-[0_24px_90px_rgb(0_0_0_/_32%)]">
+              <div className="overflow-hidden rounded-lg border border-primary/20 bg-background/82">
+                <div className="flex flex-col gap-3 border-b border-white/10 p-3 sm:flex-row sm:items-center sm:justify-between">
                   <div>
                     <p className="text-sm font-semibold text-white">
-                      Calendly embed placeholder
+                      Live Calendly booking
                     </p>
                     <p className="mt-1 text-xs text-muted">
-                      Replace with live Calendly iframe when ready
+                      Choose a time that works for your system audit.
                     </p>
                   </div>
-                  <span className="w-fit rounded-full border border-primary/20 bg-primary/[0.08] px-3 py-1 text-xs font-semibold text-primary">
-                    Audit calendar
-                  </span>
+                  <Link
+                    href={calendlyBookingUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="w-fit rounded-lg border border-primary/25 bg-primary/[0.08] px-3 py-2 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-white"
+                  >
+                    Open full calendar
+                  </Link>
                 </div>
 
-                <div className="mt-5 grid gap-4 lg:grid-cols-[0.8fr_1fr]">
-                  <div className="rounded-lg border border-white/10 bg-white/[0.03] p-4">
-                    <div className="flex items-center gap-3">
-                      <span className="grid size-11 place-items-center rounded-lg border border-primary/25 bg-primary/[0.08] text-primary">
-                        <CalendarCheck2 className="size-5" aria-hidden="true" />
-                      </span>
-                      <div>
-                        <p className="text-sm font-semibold text-white">
-                          System Audit
-                        </p>
-                        <p className="mt-1 text-xs text-muted">
-                          30 minute strategy call
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="mt-5 rounded-lg border border-white/10 bg-background/70 p-4">
-                      <div className="grid grid-cols-7 gap-2 text-center text-[0.68rem] font-semibold uppercase tracking-[0.08em] text-muted">
-                        {["M", "T", "W", "T", "F", "S", "S"].map(
-                          (day, index) => (
-                            <span key={`${day}-${index}`}>{day}</span>
-                          ),
-                        )}
-                      </div>
-                      <div className="mt-3 grid grid-cols-7 gap-2">
-                        {Array.from({ length: 28 }, (_, index) => {
-                          const day = index + 1;
-                          const active = [8, 12, 17, 23].includes(day);
-
-                          return (
-                            <span
-                              key={day}
-                              className={
-                                active
-                                  ? "grid aspect-square place-items-center rounded-lg bg-primary text-xs font-semibold text-white shadow-[0_0_18px_rgb(59_130_246_/_26%)]"
-                                  : "grid aspect-square place-items-center rounded-lg bg-white/[0.04] text-xs text-muted"
-                              }
-                            >
-                              {day}
-                            </span>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="rounded-lg border border-white/10 bg-white/[0.03] p-4">
-                    <p className="text-sm font-semibold text-white">
-                      Available placeholders
-                    </p>
-                    <div className="mt-4 space-y-3">
-                      {timeSlots.map((slot) => (
-                        <Link
-                          key={slot}
-                          href="https://calendly.com/karannyx/30min"
-                          className="flex items-center justify-between rounded-lg border border-white/10 bg-background/70 px-4 py-3 text-sm text-muted transition-colors hover:border-primary/45 hover:bg-primary/[0.08] hover:text-white"
-                        >
-                          <span>{slot}</span>
-                          <span className="text-xs font-semibold text-primary">
-                            Select
-                          </span>
-                        </Link>
-                      ))}
-                    </div>
-
-                    <div className="mt-5 rounded-lg border border-primary/20 bg-primary/[0.055] p-4">
-                      <p className="text-sm font-semibold text-white">
-                        What to prepare
-                      </p>
-                      <p className="mt-2 text-sm leading-6 text-muted">
-                        Current website, lead source, follow-up process, and the
-                        business outcome you want to improve.
-                      </p>
-                    </div>
-                  </div>
+                <div className="bg-[#0A0A0A]">
+                  <iframe
+                    src={calendlyUrl}
+                    title="Book a KarNYX Labs system audit on Calendly"
+                    className="h-[540px] w-full border-0 sm:h-[580px] lg:h-[560px] xl:h-[600px]"
+                    loading="lazy"
+                  />
                 </div>
               </div>
             </div>
           </div>
+        </Container>
+      </section>
+
+      <section className="relative bg-background py-16 sm:py-20">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgb(59_130_246_/_0.12),transparent_32%)]" />
+
+        <Container className="relative max-w-5xl">
+          <ContactAuditForm />
         </Container>
       </section>
 
@@ -274,8 +347,6 @@ export default function Page() {
           </div>
         </Container>
       </section>
-
-      <FloatingSocialCtas />
     </main>
   );
 }

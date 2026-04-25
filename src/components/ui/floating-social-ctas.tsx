@@ -1,7 +1,4 @@
-"use client";
-
-import { gsap } from "gsap";
-import { useEffect, useRef, type ComponentType, type SVGProps } from "react";
+import type { ComponentType, SVGProps } from "react";
 import { cn } from "@/lib/utils";
 
 type BrandIcon = ComponentType<SVGProps<SVGSVGElement>>;
@@ -22,7 +19,7 @@ const socialActions: Array<{
     glowClassName: "bg-[#25d366]/24",
   },
   {
-    href: "https://www.instagram.com/karnyxsolution/",
+    href: "https://www.instagram.com/karnyxsolution?igsh=enN0MXZhdnN6cTVw",
     label: "Open KarNYX Solution on Instagram",
     icon: InstagramBrandIcon,
     className:
@@ -62,66 +59,15 @@ function MagneticIconLink({
   className,
   glowClassName,
 }: (typeof socialActions)[number]) {
-  const buttonRef = useRef<HTMLAnchorElement | null>(null);
-
-  useEffect(() => {
-    const button = buttonRef.current;
-
-    if (
-      !button ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      return;
-    }
-
-    const moveX = gsap.quickTo(button, "x", {
-      duration: 0.35,
-      ease: "power3.out",
-    });
-    const moveY = gsap.quickTo(button, "y", {
-      duration: 0.35,
-      ease: "power3.out",
-    });
-    const scale = gsap.quickTo(button, "scale", {
-      duration: 0.28,
-      ease: "power3.out",
-    });
-
-    const handlePointerMove = (event: PointerEvent) => {
-      const bounds = button.getBoundingClientRect();
-      const x = event.clientX - (bounds.left + bounds.width / 2);
-      const y = event.clientY - (bounds.top + bounds.height / 2);
-
-      moveX(x * 0.18);
-      moveY(y * 0.28);
-      scale(1.08);
-    };
-
-    const handlePointerLeave = () => {
-      moveX(0);
-      moveY(0);
-      scale(1);
-    };
-
-    button.addEventListener("pointermove", handlePointerMove);
-    button.addEventListener("pointerleave", handlePointerLeave);
-
-    return () => {
-      button.removeEventListener("pointermove", handlePointerMove);
-      button.removeEventListener("pointerleave", handlePointerLeave);
-    };
-  }, []);
-
   return (
     <a
-      ref={buttonRef}
       href={href}
       target="_blank"
       rel="noreferrer"
       aria-label={label}
       title={label}
       className={cn(
-        "group relative isolate grid size-[3.35rem] place-items-center overflow-hidden rounded-full border transition-shadow duration-300",
+        "group pointer-events-auto relative isolate grid size-[3.35rem] place-items-center overflow-hidden rounded-full border transition-all duration-300 hover:-translate-y-0.5 active:scale-95",
         className,
       )}
     >
@@ -141,7 +87,15 @@ function MagneticIconLink({
 
 export function FloatingSocialCtas() {
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+    <div
+      data-floating-social-ctas
+      className="pointer-events-none fixed flex flex-col items-end gap-3"
+      style={{
+        bottom: "calc(1rem + env(safe-area-inset-bottom))",
+        right: "calc(1rem + env(safe-area-inset-right))",
+        zIndex: 2147483647,
+      }}
+    >
       {socialActions.map((action) => (
         <MagneticIconLink key={action.href} {...action} />
       ))}
